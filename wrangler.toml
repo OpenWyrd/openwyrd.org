@@ -1,0 +1,36 @@
+# openwyrd.org — static site served via Workers + Static Assets.
+#
+# Build pipeline: `node build.mjs` → ./dist
+# Deploy:        `wrangler deploy`
+#
+# Pages would require dashboard OAuth to GitHub. This deploys via the
+# Workers API path, which the existing token can do.
+name = "openwyrd-org"
+account_id = "5aa935489ed472330341d50ca095b641"
+compatibility_date = "2024-12-01"
+main = "worker.js"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
+binding = "ASSETS"
+# Force the Worker script to run before asset matching, so .com → .org
+# redirect logic intercepts before the assets module's trailing-slash
+# normalization fires.
+run_worker_first = true
+
+[[routes]]
+pattern = "openwyrd.org"
+custom_domain = true
+
+[[routes]]
+pattern = "www.openwyrd.org"
+custom_domain = true
+
+[[routes]]
+pattern = "openwyrd.com"
+custom_domain = true
+
+[[routes]]
+pattern = "www.openwyrd.com"
+custom_domain = true
