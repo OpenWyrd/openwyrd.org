@@ -1,0 +1,15 @@
+{
+  "name": "openwyrd-org",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Source for the openwyrd.org static site",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && python3 -m http.server -d dist 8080"
+  },
+  "dependencies": {
+    "marked": "^12.0.2"
+  },
+  "license": "Apache-2.0"
+}
